@@ -554,3 +554,57 @@ body.shop-page {
     font-weight: bold;
 }
 
+/* ===== 商品格子 ===== */
+#productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* 調整文字與按鈕大小 */
+.product-info p {
+  font-size: clamp(11px, 2vw, 14px);
+}
+
+.color-options button,
+.size-options button,
+.sel-btn {
+  font-size: clamp(10px, 2vw, 13px);
+  padding: 4px 6px;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+
+/* ===== Modal & 購物車 ===== */
+#productDetailModal .modal-content {
+  max-width: 95%;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#cartDrawer {
+  width: 90%;
+  max-width: 350px;
+}
+
+@media (max-width: 480px) {
+  #productGrid {
+    grid-template-columns: 1fr 1fr; /* 兩欄自適應 */
+  }
+  #cartDrawer {
+    width: 95%;
+  }
+}
