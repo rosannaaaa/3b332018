@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>所有商品 | OoTD.II</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="shop-page">
+
+    <!-- ====== NAVBAR ====== -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo" onclick="location.href='index.html'">OoTD.II</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首頁</a></li>
+                <li><a href="products.html" class="active">所有商品</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="搜尋品牌、商品名稱或分類..." oninput="searchProducts()">
+            </div>
+
+            <div id="user-nav">
+                <a href="javascript:void(0)" onclick="toggleLogin()">會員登入</a>
+            </div>
+            <div id="cart-count-tag" class="cart-trigger" onclick="toggleCart()">購物車 (0)</div>
+        </div>
+    </nav>
+
+    <!-- ====== MAIN ====== -->
+    <main class="shop-container">
+
+        <!-- FILTER SIDEBAR -->
+        <aside class="filter-sidebar">
+            <div class="filter-group">
+                <h3>商品分類</h3>
+                <ul>
+                    <li data-filter="all" class="active">全部商品</li>
+                    <li data-filter="tops">上身系列</li>
+                    <li data-filter="bottoms">下身系列</li>
+                    <li data-filter="shoes">鞋子</li>
+                    <li data-filter="hats">帽子 / 頭飾</li>
+                    <li data-filter="acc">穿搭配件</li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h3>品牌分類</h3>
+                <ul>
+                    <li data-filter="Stussy">Stussy</li>
+                    <li data-filter="LTTT">LTTT</li>
+                    <li data-filter="b.Eeautiful">b.Eeautiful</li>
+                    <li data-filter="6CRAYON">6CRAYON</li>
+                    <li data-filter="PUSHPUSH">PUSHPUSH</li>
+                    <li data-filter="Jcaesar Studio">JCAESAR STUDIO</li>
+                    <li data-filter="LAPHONT">LAPHONT</li>
+                    <li data-filter="en route">en route</li>
+                </ul>
+            </div>
+        </aside>
+        <!-- SEARCH AREA（上方） -->
+        
+
+        <!-- 商品區 + 右側排序 -->
+        <main class="shop-container">
+        <section class="product-area">
+            <div class="page-header">
+                <h2 class="section-title">ALL PRODUCTS</h2>
+                <div class="sort-container">
+                    <label for="sortSelect">排序方式：</label>
+                    <select id="sortSelect" onchange="renderProductsCombined()">
+                        <option value="default">預設排序</option>
+                        <option value="priceAsc">價格：低 → 高</option>
+                        <option value="priceDesc">價格：高 → 低</option>
+                        <option value="newest">最新上架</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="productGrid" class="product-grid"></div>
+        </section>
+    </main>
+
+
+        <!-- PRODUCT AREA -->
+         
+        <section class="product-area">
+            <div class="page-header">
+                <h2 class="section-title">ALL PRODUCTS</h2>
+                <p id="category-path">首頁 / 所有商品</p>
+            </div>
+            <div id="productGrid" class="product-grid"></div>
+        </section>
+    </main>
+
+    <!-- ====== LOGIN MODAL ====== -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content" style="width: 400px; padding: 50px;">
+            <span class="close" onclick="toggleLogin()">&times;</span>
+            <div id="loginSection">
+                <h2 class="modal-title">歡迎回來</h2>
+                <p class="modal-subtitle">請登入您的帳號</p>
+                <form id="loginForm" class="elegant-form">
+                    <input type="email" id="loginEmail" placeholder="電子郵件" required>
+                    <input type="password" placeholder="密碼" required>
+                    <button type="submit" class="btn-black">立即登入</button>
+                </form>
+                <div class="switch-link" style="font-size: 12px; margin-top: 20px; text-align: center;">
+                    還不是會員？ <a href="javascript:void(0)" onclick="switchForm('register')" style="text-decoration: underline;">點此註冊</a>
+                </div>
+            </div>
+
+            <div id="registerSection" style="display: none;">
+                <h2 class="modal-title">加入會員</h2>
+                <p class="modal-subtitle">填寫資料享受專屬優惠</p>
+                <form id="registerForm" class="elegant-form">
+                    <input type="text" id="regName" placeholder="用戶名稱" required>
+                    <input type="email" placeholder="電子郵件" required>
+                    <input type="tel" id="regPhone" placeholder="手機號碼 (例: 0912345678)" pattern="[0-9]{10}" required>
+                    <div class="gender-selection">
+                        <span class="label-text">性別</span>
+                        <div class="checkbox-group">
+                            <label class="check-item">
+                                <input type="radio" name="gender" value="male" required>
+                                <span class="check-box"></span> 男生
+                            </label>
+                            <label class="check-item">
+                                <input type="radio" name="gender" value="female">
+                                <span class="check-box"></span> 女生
+                            </label>
+                        </div>
+                    </div>
+                    <input type="password" placeholder="設定密碼" required>
+                    <button type="submit" class="btn-black">確認註冊</button>
+                </form>
+                <div class="switch-link">
+                    已有帳號？ <a href="javascript:void(0)" onclick="switchForm('login')">返回登入</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== CART DRAWER ====== -->
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>購物車內容</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItemsList"></div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>小計</span>
+                <span id="cartTotalText">NT$ 0</span>
+            </div>
+            <button class="btn-black" onclick="location.href='checkout.html'">準備結帳</button>
+        </div>
+    </div>
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- ====== PRODUCT DETAIL MODAL ====== -->
+    <div id="productDetailModal" class="modal">
+        <div class="product-detail-content">
+            <span class="close" onclick="closeProductDetail()">&times;</span>
+            <div class="detail-container">
+                <div class="detail-image-gallery">
+                    <div class="main-image-viewport">
+                        <button class="nav-arrow prev" onclick="changeImage(-1)">&#10094;</button>
+                        <img id="modalProductImg" src="" alt="商品主圖">
+                        <button class="nav-arrow next" onclick="changeImage(1)">&#10095;</button>
+                    </div>
+                    <div class="thumbnail-list" id="modalThumbnails"></div>
+                </div>
+                <div class="detail-info-sidebar">
+                    <h2 id="modalProductName" class="product-title"></h2>
+                    <p id="modalProductPrice" class="product-price"></p>
+                    <hr class="divider">
+                    <div class="option-group">
+                        <span class="label-text">尺寸 SIZE</span>
+                        <div class="size-options"></div>
+                    </div>
+                    <div class="option-group">
+                        <span class="label-text">顏色 COLOR</span>
+                        <div class="color-options" id="modalColorOptions"></div>
+                    </div>
+                    <div class="option-group">
+                        <span class="label-text">數量 QUANTITY</span>
+                        <div class="quantity-control">
+                            <button type="button" onclick="changeQty(-1)">-</button>
+                            <input type="number" id="purchaseQty" value="1" min="1" readonly>
+                            <button type="button" onclick="changeQty(1)">+</button>
+                        </div>
+                    </div>
+                    <button class="btn-add-cart" id="addToCartBtn">加入購物車</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

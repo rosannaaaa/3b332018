@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>結帳 | OoTD.II</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="checkout-page-v2">
+
+<nav class="navbar">
+    <div class="logo" onclick="location.href='index.html'">OoTD.II</div>
+</nav>
+
+<main class="checkout-layout">
+    <div class="checkout-left">
+
+        <!-- 顧客資料 -->
+        <section class="checkout-section">
+            <h3 class="section-title">顧客資料</h3>
+            <div class="form-group">
+                <label>顧客名稱</label>
+                <input type="text" id="checkoutName" placeholder="請輸入姓名" oninput="copyCustomerInfo()">
+            </div>
+            <div class="form-group">
+                <label>電子信箱</label>
+                <input type="email" id="checkoutEmail" placeholder="example@mail.com">
+            </div>
+            <div class="form-group">
+                <label>電話號碼</label>
+                <input type="tel" id="checkoutPhone" placeholder="0912345678" oninput="copyCustomerInfo()">
+            </div>
+        </section>
+
+        <!-- 送貨資料 -->
+        <section class="checkout-section">
+            <h3 class="section-title">送貨資料</h3>
+            <label class="checkbox-container">
+                <input type="checkbox" id="sameAsCustomer" checked onchange="copyCustomerInfo()">
+                <span class="checkmark"></span> 收件人資料與顧客資料相同
+            </label>
+
+            <div id="receiverInfo" style="margin-top: 15px;">
+                <div class="form-group">
+                    <label>收件人名稱</label>
+                    <input type="text" id="receiverName" placeholder="收件人真實姓名">
+                </div>
+                <div class="form-group">
+                    <label>收件人電話號碼</label>
+                    <input type="tel" id="receiverPhone" placeholder="收件人電話">
+                </div>
+            </div>
+
+            <!-- 門市選擇 -->
+            <div class="store-select-box">
+                <div class="store-info">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/7-eleven_logo.svg" width="25">
+                    <span>選擇門市</span>
+                </div>
+                <select id="storeSelect" onchange="updateShipAddress()">
+                    <option value="">請選擇門市</option>
+                    <option value="台北市中正區重慶南路1號">台北市中正區重慶南路1號</option>
+                    <option value="台北市信義區松仁路100號">台北市信義區松仁路100號</option>
+                    <option value="新北市板橋區縣民大道2段88號">新北市板橋區縣民大道2段88號</option>
+                    <option value="台中市西區公益路50號">台中市西區公益路50號</option>
+                    <option value="高雄市前鎮區中華五路200號">高雄市前鎮區中華五路200號</option>
+                </select>
+                <input type="text" id="shipAddress" placeholder="尚未選擇門市" readonly style="margin-top:10px; border:none; background:#f9f9f9;">
+            </div>
+        </section>
+
+        <!-- 付款資料 -->
+        <section class="checkout-section">
+            <h3 class="section-title">付款資料</h3>
+            <div class="form-group">
+                <label>付款方式</label>
+                <select id="paymentMethod">
+                    <option value="貨到付款">貨到付款</option>
+                    <option value="銀行轉帳">銀行轉帳</option>
+                    <option value="信用卡">信用卡</option>
+                </select>
+            </div>
+            <div class="total-summary-line">
+                <span>合計：</span>
+                <strong id="finalTotalDisplay">NT$ 0</strong>
+            </div>
+            <button type="button" class="btn-submit-order" onclick="submitOrder()">提交訂單</button>
+        </section>
+    </div>
+
+    <!-- 右側購物車摘要 -->
+    <div class="checkout-right">
+        <div class="order-sticky-box">
+            <h3 class="section-title">購物車 ( <span id="cartCountText">0</span> 件)</h3>
+            <div id="checkoutItemsList" class="cart-items-preview"></div>
+
+            <div class="price-calc-area">
+                <div class="price-row"><span>小計</span><span id="subtotal">NT$ 0</span></div>
+                <div class="price-row"><span>運費</span><span id="shippingFeeText">NT$ 80</span></div>
+                <div class="price-row total"><span>合計</span><span id="finalTotal">NT$ 0</span></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="script.js"></script>
+<script>
+    // 頁面加載後初始化
+    window.onload = function() {
+        renderCheckoutSummary();
+        autoFillCheckout();
+        document.getElementById('finalTotalDisplay').innerText = document.getElementById('finalTotal').innerText;
+        copyCustomerInfo();
+    };
+
+    // 收件人資料與顧客資料同步
+    function copyCustomerInfo() {
+        const isChecked = document.getElementById('sameAsCustomer').checked;
+        const receiverName = document.getElementById('receiverName');
+        const receiverPhone = document.getElementById('receiverPhone');
+
+        if (isChecked) {
+            receiverName.value = document.getElementById('checkoutName').value;
+            receiverPhone.value = document.getElementById('checkoutPhone').value;
+            receiverName.disabled = true;
+            receiverPhone.disabled = true;
+        } else {
+            receiverName.disabled = false;
+            receiverPhone.disabled = false;
+        }
+    }
+
+    // 門市選擇更新
+    function updateShipAddress() {
+        const select = document.getElementById('storeSelect');
+        const addressInput = document.getElementById('shipAddress');
+        addressInput.value = select.value;
+    }
+
+    // 提交訂單
+    function submitOrder() {
+        const name = document.getElementById('checkoutName').value;
+        const email = document.getElementById('checkoutEmail').value;
+        const phone = document.getElementById('checkoutPhone').value;
+        const receiver = document.getElementById('receiverName').value;
+        const receiverPhone = document.getElementById('receiverPhone').value;
+        const shipAddress = document.getElementById('shipAddress').value;
+        const paymentMethod = document.getElementById('paymentMethod').value;
+
+        if(!name || !email || !phone || !receiver || !receiverPhone || !shipAddress) {
+            alert('請完整填寫所有資料');
+            return;
+        }
+
+        alert(`訂單已提交！\n付款方式：${paymentMethod}\n收件人：${receiver}\n送貨地址：${shipAddress}`);
+        // 這裡可以進一步呼叫你的 API 或跳轉到付款頁
+    }
+</script>
+<script>
+function submitOrder() {
+    // 顧客資料
+    const name = document.getElementById('checkoutName').value.trim();
+    const email = document.getElementById('checkoutEmail').value.trim();
+    const phone = document.getElementById('checkoutPhone').value.trim();
+    if (!name || !email || !phone) {
+        alert('請完整填寫顧客資料');
+        return;
+    }
+
+    // 收件人資料
+    const receiver = document.getElementById('receiverName').value.trim();
+    const receiverPhone = document.getElementById('receiverPhone').value.trim();
+    const shipAddress = document.getElementById('shipAddress').value.trim();
+    if (!receiver || !receiverPhone || !shipAddress) {
+        alert('請完整填寫收件人資料並選擇門市');
+        return;
+    }
+
+    // 付款方式
+    const paymentMethod = document.querySelector('input[name="payment"]:checked') 
+                          ? document.querySelector('input[name="payment"]:checked').value 
+                          : '貨到付款';
+
+    // 顯示訂單資訊
+    alert(`訂單已提交！
+付款方式：${paymentMethod}
+顧客：${name}
+收件人：${receiver}
+送貨地址：${shipAddress}`);
+
+    // 清空購物車
+    localStorage.removeItem('ootd_cart');
+
+    // 跳回首頁
+    window.location.href = 'index.html';
+}
+</script>
+
+
+</body>
+</html>

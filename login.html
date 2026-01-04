@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>會員登入</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">MY STORE</div>
+      <div class="nav-right">
+        <a href="register.html" class="login-link">註冊帳號</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="display:flex; justify-content:center; margin-top:80px;">
+    <div class="modal-content" style="max-width:400px; width:100%; padding:30px;">
+      <h2>會員登入</h2>
+      <input type="email" placeholder="電子郵件" />
+      <input type="password" placeholder="密碼" />
+      <button>登入</button>
+      <p style="margin-top:15px;">
+        還沒有帳號？<a href="register.html">立即註冊</a>
+      </p>
+    </div>
+  </main>
+  <button id="loginSubmit">登入</button>
+
+<script>
+  document.getElementById('loginSubmit').addEventListener('click', () => {
+    const name = '使用者'; // 模擬名稱，可改成輸入值
+    localStorage.setItem('userName', name); // 可存進 localStorage
+    alert('登入成功，將跳回首頁');
+    window.location.href = 'index.html';
+  });
+</script>
+
+</body>
+</html>
